@@ -1,0 +1,48 @@
+# Shorts teknik şartnamesi. check_short.py bu dosyayı okur; SKILL.md aynı değerlere atıf yapar.
+# Değerleri değiştirmek için yalnızca bu dosyayı düzenle.
+#
+# Not: YouTube güvenli alan ölçülerini ve sıralama eşiklerini resmi olarak yayımlamaz.
+# Aşağıdaki sayılar, yaygın kaynaklardaki ölçülerin ihtiyatlı bir çalışma şablonudur (VARSAYIM).
+# Yayından önce videoyu telefonda Shorts arayüzü altında kontrol et.
+
+video:
+  width: 1080
+  height: 1920
+  allowed_fps: [24, 25, 30, 50, 60]   # sabit kare hızı (CFR) şart; değişken kare hızı uyarı verir
+  max_duration_s: 180                 # Shorts üst sınırı
+  recommended_duration_s: [15, 35]    # test aralığı; kanalın kendi verisiyle güncelle
+
+hook:
+  window_s: 1.5                       # ilk görsel/metinsel kanca bu süre içinde ekranda olmalı
+  max_leading_silence_s: 0.3          # açılışta sessizlik yok
+  min_motion_ssim_drop: 0.02          # ilk kare ile hook penceresinin sonu arasında en az bu kadar değişim
+
+pacing:
+  max_gap_between_visual_changes_s: 3.0   # hedef: her 1.5-3 sn'de bir görsel değişim
+  scene_threshold: 0.12                   # sahne algılama hassasiyeti (düşük = daha hassas)
+
+silence:
+  noise_floor_db: -35
+  min_detect_s: 0.3
+  max_gap_s: 0.6                      # konuşma aralarındaki ölü boşluk sınırı (bilinçli quiz beklemesi hariç)
+
+audio:
+  target_lufs: -14.0                  # YouTube referans seviyesi; daha yüksek sesi kısar, daha sessizi yükseltmez
+  tolerance_lu: 1.5
+  max_true_peak_dbtp: -1.0
+  music_below_voice_db: [12, 18]      # arka plan müziği konuşmanın bu kadar altında (VARSAYIM; checker ölçmez)
+
+captions:
+  # 1080x1920 çerçevede metin ve yüz için ihtiyatlı güvenli alan marjları (piksel).
+  # Kaynaklar 154-288 üst, 390-672 alt, 48-100 sol, 120-200 sağ arasında değişiyor; burada ortası seçildi.
+  safe_margin_px:
+    top: 250
+    bottom: 450
+    left: 60
+    right: 190
+  style: yüksek kontrast, kelime bazlı vurgu, en fazla 2 satır, satır başına en fazla 5-6 kelime
+
+metadata:
+  title_max_chars: 60                 # mobilde kesilmesin
+  hashtags_recommended: [2, 3]
+  hashtags_warn_above: 5
