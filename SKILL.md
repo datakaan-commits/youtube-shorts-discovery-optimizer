@@ -1,6 +1,6 @@
 ---
 name: shorts-discovery-optimizer-tr
-description: Her niş için (finans, teknoloji, yemek, oyun, eğitim, mizah, DIY, yaşam tarzı, spor ve diğerleri) YouTube Shorts videolarını planlar, yazar, denetler ve teşhis eder; Shorts akışının ölçtüğü sinyalleri iyileştirir. Hook, senaryo, kurgu notu, başlık, yayın öncesi kontrol, analitik teşhis, haftalık plan ve trend araştırması için kullan. Erişimi garanti etmez.
+description: Her niş için YouTube Shorts planlar, yazar, denetler ve teşhis eder; Shorts akışının ölçtüğü sinyalleri iyileştirir. Hook, senaryo, yayın öncesi kontrol, analitik ve trend için. Erişim garantisi yok.
 ---
 
 # Shorts Keşfet Optimizasyonu
