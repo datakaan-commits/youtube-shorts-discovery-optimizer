@@ -11,7 +11,7 @@ Important: no tool can guarantee that a Short reaches the Shorts feed or goes vi
 | SKILL.en.md | Full method in English (6 modes, niche playbook, policy rules) |
 | SKILL.md | Same in Turkish |
 | gpt-instructions.en.md | Short instructions for a custom GPT or Gemini Gem, English (about 5,400 characters) |
-| gpt-instructions.md | Same in Turkish (about 5,900 characters) |
+| gpt-instructions.md | Same in Turkish (about 5,400 characters) |
 | shorts_spec.yaml | Technical values (resolution, LUFS, safe zone, hook window) |
 | check_short.py | Measures an exported video (`--lang en` or `--lang tr`) |
 
