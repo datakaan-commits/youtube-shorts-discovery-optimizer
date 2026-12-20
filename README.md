@@ -1,68 +1,62 @@
 # Shorts Keşfet Optimizasyonu
 
-YouTube Shorts videolarının Shorts akışında daha geniş kitleye gösterilme ihtimalini artırmak için hazırlanmış bir yapay zekâ skill'i ve bir teknik kontrol aracı. Futbol ve spor kanalları için yazıldı, başka konulara da uyarlanabilir.
+Her niş için (finans, teknoloji, yemek, oyun, eğitim, mizah, DIY, yaşam tarzı, spor ve diğerleri) YouTube Shorts üretimini, Shorts akışının ölçtüğü sinyallere göre planlayan, denetleyen ve teşhis eden bir skill ve küçük bir teknik kontrol aracı. English: [README.en.md](README.en.md)
 
-Keşfete girmeyi garanti etmez. YouTube sıralama ağırlıklarını yayımlamıyor. Skill, algoritmanın ölçtüğü davranışları (görüldü/kaydırıldı oranı, izlenen yüzde, tekrar izleme, paylaşım) her videoda sistematik biçimde iyileştirmeye odaklanır. Teknik araç ise ölçülebilen eksikleri (çözünürlük, ses seviyesi, ölü boşluk, görsel ritim) bulur.
+Önemli: Hiçbir araç Shorts akışına girmeyi veya viral olmayı garanti edemez. Bu proje ihtimali artırmak için hook, tutma, döngü, ses, altyazı ve politika hatalarını ele alır.
 
 ## Dosyalar
 
-| Dosya | Görevi |
+| Dosya | Ne işe yarar |
 |---|---|
-| `SKILL.md` | Yapay zekâya verilen talimat: hook, senaryo, başlık, kontrol listesi, analitik teşhis |
-| `shorts_spec.yaml` | Teknik şartname (çözünürlük, LUFS, güvenli alan, ritim, hashtag). Tüm değerler buradan değiştirilir |
-| `check_short.py` | Dışa aktarılan videoyu şartnameye göre denetleyen betik |
+| SKILL.md | Tam yöntem, Türkçe (6 mod, niş rehberi, politika kuralları) |
+| SKILL.en.md | Aynısı İngilizce |
+| gpt-instructions.md | ChatGPT özel GPT ve Gemini Gem için kısa talimat, Türkçe (yaklaşık 5.400 karakter) |
+| gpt-instructions.en.md | Aynısı İngilizce (yaklaşık 5.400 karakter) |
+| shorts_spec.yaml | Teknik değerler (çözünürlük, LUFS, güvenli alan, hook penceresi) |
+| check_short.py | Dışa aktarılan videoyu ölçen betik (`--lang tr` veya `--lang en`) |
 
-## Skill modları
+## Modlar
 
-| Mod | Girdi | Çıktı |
-|---|---|---|
-| Yeni Short paketi | Konu, dil, süre | 3 hook seçeneği, zaman damgalı senaryo, loop kapanışı, kapanış mekanizması, kurgu notları, başlık, açıklama, sabitlenmiş yorum |
-| Yayın öncesi kontrol | Senaryo veya kurgu açıklaması | 14 maddelik, 28 puanlık değerlendirme ve en fazla 3 düzeltme |
-| Analitik teşhis | Studio metrikleri | Sorunun hook'ta mı, orta kısımda mı, loop'ta mı olduğu ve tek değişkenli sonraki deneme |
-| Haftalık plan | Haftalık video sayısı, konu havuzu | Dengeli konu planı, seri formatı ve çeşitlilik matrisi |
-| Teknik kontrol | `check_short.py` çıktısı | Her uyarı için neden ve düzeltme yolu |
+| Mod | Amaç |
+|---|---|
+| 1 Yeni Short paketi | Fikir, 3 hook, senaryo, kurgu notu, başlık, açıklama, sabit yorum |
+| 2 Yayın öncesi kontrol | 14 madde, 28 puan, 19 altında yeniden yap |
+| 3 Analitik teşhis | Kendi medyanla karşılaştırıp tek değişkenli düzeltme |
+| 4 Haftalık plan | Hook, biçim ve açı çeşitliliği olan 5-7 Short |
+| 5 Teknik kontrol | check_short.py çıktısını yorumlama |
+| 6 Trend araştırması | YouTube Studio Trends, Google Trends (YouTube Search), Trending; haber sıçraması ile kalıcı konuyu ayırma |
 
-## Skill kurulumu
+## Kurulum
 
-SKILL.md dosyasının içeriği düz Markdown talimatıdır, her yapay zekâ aracında kullanılabilir.
+Claude: SKILL.md dosyasını skill olarak ekle (veya içeriğini bir Projeye yükle).
 
-- Claude: SKILL.md dosyasını skill olarak ekle.
-- ChatGPT: Özel bir GPT oluştur. SKILL.md içindeki `---` satırları arasındaki başlık bloğunu çıkar, geri kalan metni "Instructions" alanına yapıştır.
-- Gemini: Bir Gem oluştur ve aynı metni talimat alanına yapıştır.
+ChatGPT (özel GPT):
+1. Yeni GPT oluştur. Talimat alanına gpt-instructions.md içeriğini yapıştır. Alanın sınırı 8.000 karakterdir; tam SKILL.md buna sığmaz.
+2. Knowledge bölümüne SKILL.md, shorts_spec.yaml ve check_short.py dosyalarını yükle.
+3. İngilizce için gpt-instructions.en.md ve SKILL.en.md kullan.
 
-## Teknik kontrol aracı
+Gemini (Gem):
+1. Yeni Gem oluştur, gpt-instructions.md içeriğini talimat olarak yapıştır.
+2. SKILL.md ve shorts_spec.yaml dosyalarını bilgi dosyası olarak ekle (Gem başına en çok 10 dosya).
 
-Gereksinimler: Python 3.8 veya üstü, ffmpeg (ffprobe dahil), PyYAML.
+## Kontrol aracı
+
+Gereksinimler: ffmpeg, ffprobe, Python 3.8+, PyYAML (`pip install pyyaml`).
 
 ```
-pip install pyyaml
 python3 check_short.py video.mp4
-python3 check_short.py video.mp4 --title "Başlık" --description "Açıklama #futbol #rekor"
+python3 check_short.py video.mp4 --lang en --title "Başlık" --description "Metin #konu #etiket"
 python3 check_short.py video.mp4 --overlay guvenli_alan.png --at 2.0
 python3 check_short.py video.mp4 --json
 ```
 
-Ölçtükleri:
+Ölçtükleri: çözünürlük ve oran, sabit kare hızı, süre, ses seviyesi (LUFS) ve true peak, açılışta sessizlik, ölü boşluk, görsel değişim ritmi, ilk 1,5 sn'de hareket, son karenin ilk kareye benzerliği, başlık uzunluğu, hashtag sayısı. Hata varsa çıkış kodu 1 olur.
 
-| Kontrol | Ne bakar |
-|---|---|
-| Çözünürlük, kare hızı, süre | 1080x1920, sabit kare hızı, 3 dakika sınırı |
-| Ses seviyesi | -14 LUFS hedefi, true peak sınırı |
-| Açılış sesi ve ölü boşluk | Açılışta sessizlik, konuşma aralarında 0,6 sn üstü boşluk |
-| Görsel ritim | Görsel değişimler arasındaki en uzun süre (varsayılan 3 sn) |
-| Açılış hareketi | İlk 1,5 saniyede görüntünün değişip değişmediği |
-| Döngü uyumu | Son karenin ilk kareye benzerliği |
-| Başlık ve hashtag | Karakter sayısı ve hashtag adedi |
-| Güvenli alan şablonu | Güvenli alan dışını kırmızıyla işaretleyen kare (`--overlay`) |
-
-Çıkış kodu: hata varsa 1, yoksa 0.
-
-Ölçmedikleri: hook'un gücü, hikâye, bilgi doğruluğu, altyazının güvenli alanda olup olmadığı (şablonla gözle kontrol edilir), müzik ve konuşma dengesi. Sahne algılama küçük animasyonları kaçırabilir ve müzikli karışımda konuşma boşlukları ölçülemez; sonuçlar yol göstericidir.
+Ölçmedikleri: hook'un gücü, hikaye, bilgi doğruluğu, telif, konunun trend olup olmadığı. Bunlar için skill'deki modlar var.
 
 ## Sınırlar
 
-- YouTube güvenli alan ölçülerini ve sıralama eşiklerini resmi olarak yayımlamaz. `shorts_spec.yaml` içindeki güvenli alan marjları kaynaklarda bulunan değerlerin ihtiyatlı bir çalışma şablonudur. Yayından önce telefonda kontrol et.
-- Maç görüntüsü ve yayıncı klipleri telif riski taşır. Skill bunların yerine kendi hazırlanan grafik ve animasyonları önerir.
-- Kitlesel ve şablonla çoğaltılmış içerik önerilmez. Toplu üretimde hook türü, görsel şablon ve ritim değiştirilir.
-- Bot izlenme, sahte etkileşim ve yanıltıcı başlık önerilmez.
-- Metriklerde sabit eşik yoktur. Kıyas, kanalın kendi geçmiş videolarına göre yapılır.
+- Niş tablosundaki bilgiler ikincil kaynaklara dayanır ve VARSAYIM'dır; güncel trend listesi değildir. Trendi Mod 6'daki canlı kaynaklardan al.
+- Güvenli alan kenar boşlukları kaynaklara göre değişir; shorts_spec.yaml içinde ayarlanabilir.
+- Betik gerçek bir CapCut dışa aktarımıyla henüz denenmedi; sentetik örneklerle test edildi.
+- Yapay zeka kullanımı beyanı ve özgün olmayan içerik politikası kullanıcının sorumluluğundadır; skill bunları hatırlatır, yerine geçmez.
