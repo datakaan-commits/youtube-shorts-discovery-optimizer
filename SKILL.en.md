@@ -1,6 +1,6 @@
 ---
 name: shorts-discovery-optimizer
-description: Plans, scripts, checks and diagnoses YouTube Shorts for any niche (finance, tech, food, gaming, education, humor, DIY, lifestyle, sports and more) to improve the signals the Shorts feed measures. Use it for hooks, scripts, editing notes, titles, pre-publish checks, analytics diagnosis, weekly plans and trend research. Does not guarantee reach.
+description: Plans, scripts, checks and diagnoses YouTube Shorts for any niche to improve the signals the Shorts feed measures. Use for hooks, scripts, pre-publish checks, analytics and trends. No reach guarantee.
 ---
 
 # Shorts Discovery Optimizer
